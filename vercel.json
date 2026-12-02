@@ -1,0 +1,18 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/seed-accomplishments",
+      "schedule": "0 0 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/factsheet",
+      "destination": "/factsheet.html"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

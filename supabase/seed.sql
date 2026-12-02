@@ -1,0 +1,2 @@
+-- Intentionally empty. Reference data only, no users, no letters, no personal data.
+-- Schools (26 rows) are seeded by migrations/20260821000000_schools.sql.

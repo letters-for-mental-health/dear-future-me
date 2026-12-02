@@ -1,0 +1,37 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+supabase/.env
+supabase/.temp/
+.vercel
+.env.*
+!.env.example
+
+# NOTE: the root .env IS tracked on purpose. It holds only VITE_ vars, which
+# are compiled into the browser bundle and therefore public by design. Keeping
+# it committed lets a fresh clone run `npm run dev` with no setup. Never add a
+# non-VITE_ secret to it.
+
+.claude/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.tsbuildinfo

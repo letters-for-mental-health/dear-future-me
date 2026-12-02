@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dear Future Me — Program Fact Sheet</title>
+<meta name="description" content="Dear Future Me is a peer-led mental wellness program in California's Tri-Valley. Academic anxiety fell 15.9% across 1,109 students surveyed in 2025-2026." />
+<link rel="icon" type="image/png" href="/factsheet/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-deep: #5D8E67;
+    --green-soft: #9FD89C;
+    --cream: #F9F5ED;
+    --yellow-soft: #FEE188;
+    --peach: #FFD1BD;
+    --blue-soft: #B7E3FF;
+    --ink: #2d4a35;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(93,142,103,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(93,142,103,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: 'Comfortaa', system-ui, sans-serif;
+    color: var(--green-deep);
+    line-height: 1.75;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+
+  /* Header */
+  header { text-align: center; padding: 56px 0 40px; }
+  header img { width: 78px; height: auto; margin-bottom: 20px; }
+  h1 {
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    font-weight: 700; line-height: 1.25;
+    margin: 0 0 14px; color: var(--green-deep);
+  }
+  .kicker {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem; color: rgba(93,142,103,0.7); margin: 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--cream);
+    border: 2px solid rgba(159,216,156,0.55);
+    border-radius: 20px;
+    padding: 26px 28px;
+    box-shadow: 0 2px 16px rgba(93,142,103,0.10);
+    margin-bottom: 30px;
+  }
+  .card.lede { background: rgba(183,227,255,0.24); border-color: var(--blue-soft); }
+  .card.lede p { font-size: 1.05rem; margin: 0; }
+  .card.stat { background: rgba(254,225,136,0.26); border-color: var(--yellow-soft); }
+
+  h2 {
+    font-size: 1.4rem; font-weight: 700; margin: 0 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ''; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green-soft); flex: none;
+  }
+  h3 { font-size: 1rem; font-weight: 700; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  ul { margin: 0; padding-left: 0; list-style: none; }
+  li { position: relative; padding-left: 26px; margin-bottom: 16px; }
+  li:last-child { margin-bottom: 0; }
+  li::before {
+    content: ''; position: absolute; left: 4px; top: 11px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--green-soft);
+  }
+
+  /* Metric strip */
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px; margin-bottom: 30px;
+  }
+  .metric {
+    background: var(--cream); border: 2px solid rgba(159,216,156,0.55);
+    border-radius: 18px; padding: 18px 14px; text-align: center;
+    box-shadow: 0 2px 16px rgba(93,142,103,0.10);
+  }
+  .metric .num {
+    display: block; font-size: 1.85rem; font-weight: 700; line-height: 1.1;
+  }
+  .metric .lbl {
+    display: block; font-size: 0.76rem; line-height: 1.45;
+    color: rgba(93,142,103,0.72); margin-top: 6px;
+  }
+
+  /* Tables */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 460px; }
+  caption {
+    caption-side: top; text-align: left; font-size: 0.8rem;
+    color: rgba(93,142,103,0.65); padding-bottom: 10px;
+  }
+  th, td { padding: 11px 12px; text-align: left; }
+  thead th {
+    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: rgba(93,142,103,0.62); border-bottom: 2px solid rgba(159,216,156,0.6);
+    font-weight: 700;
+  }
+  tbody tr + tr td { border-top: 1px solid rgba(159,216,156,0.35); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .down { color: #4a7255; font-weight: 700; }
+  .up { color: #b8763f; font-weight: 700; }
+  .score {
+    display: inline-block; min-width: 30px; text-align: center;
+    background: rgba(159,216,156,0.4); border: 1px solid var(--green-soft);
+    border-radius: 999px; padding: 1px 9px; font-weight: 700; font-size: 0.82rem;
+  }
+
+  /* Quotes */
+  .quote {
+    background: rgba(255,209,189,0.3); border: 2px solid var(--peach);
+    border-radius: 18px; padding: 20px 22px; margin-bottom: 14px;
+  }
+  .quote p {
+    font-family: 'Caveat', cursive; font-size: 1.3rem;
+    line-height: 1.6; color: var(--ink); margin: 0 0 8px;
+  }
+  .quote cite {
+    font-style: normal; font-size: 0.78rem; color: rgba(93,142,103,0.6);
+  }
+
+  /* Community photos */
+  .community { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; }
+  .community figure { margin: 0; }
+  .community img {
+    width: 100%; height: 150px; object-fit: cover; display: block;
+    border-radius: 14px; border: 2px solid rgba(159,216,156,0.55);
+  }
+  .community figcaption { padding-top: 10px; }
+  .community figcaption span {
+    display: block; font-size: 0.84rem; color: rgba(93,142,103,0.72);
+  }
+
+  .tagline {
+    font-size: 0.84rem; color: rgba(93,142,103,0.6);
+    margin: 10px 0 0; line-height: 1.6;
+  }
+  .card.why { background: rgba(255,209,189,0.24); border-color: var(--peach); }
+  .crisis {
+    border-top: 1px solid var(--peach); padding-top: 14px; margin-top: 16px;
+    font-size: 0.88rem; color: rgba(93,142,103,0.78);
+  }
+  .home-link {
+    display: inline-block; margin-bottom: 22px; font-size: 0.84rem;
+    font-weight: 700; text-decoration: none; color: rgba(93,142,103,0.75);
+  }
+  .home-link:hover { color: var(--green-deep); }
+  footer {
+    text-align: center; padding-top: 8px;
+    font-size: 0.84rem; color: rgba(93,142,103,0.7);
+  }
+  a { color: var(--green-deep); }
+  footer a { font-weight: 700; }
+
+  @media print {
+    body { background-image: none; }
+    .card, .metric { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="home-link" href="/">&larr; Dear Future Me</a>
+
+  <header>
+    <img src="/factsheet/logo.png" alt="Dear Future Me logo" />
+    <h1>Reducing academic pressure and college anxiety in high school students</h1>
+    <p class="kicker">Program fact sheet, 2025&ndash;2026</p>
+    <p class="tagline">A student-led mental wellness program for schools and communities<br />Tri-Valley, California</p>
+  </header>
+
+  <div class="card lede">
+    <p>Dear Future Me is a peer-led mental wellness program built by three students in California&rsquo;s Tri-Valley. Over the 2025&ndash;2026 program year we surveyed 1,109 students before and after taking part, and the primary measure of academic anxiety fell 15.9% (p &lt; 0.00001). The program placed second in California at the HOSA State Leadership Conference in 2026 and earned chapter recognition at the international conference the year before.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><span class="num">1,109</span><span class="lbl">students surveyed</span></div>
+    <div class="metric"><span class="num">&minus;15.9%</span><span class="lbl">academic anxiety</span></div>
+    <div class="metric"><span class="num">+32.7%</span><span class="lbl">comfort asking for help</span></div>
+    <div class="metric"><span class="num">26</span><span class="lbl">schools reached</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Recognition</h2>
+    <ul>
+      <li><strong>Second place in California.</strong> Emotional Well-Being Challenge, HOSA State Leadership Conference, 2026.</li>
+      <li><strong>Recognized at the international conference.</strong> Scored above the 70% threshold at the HOSA International Leadership Conference in 2025, earning a certificate and a stage recognition pin.</li>
+    </ul>
+  </section>
+
+  <section class="card why">
+    <h2>The &ldquo;why&rdquo; behind Dear Future Me</h2>
+    <p>Dear Future Me was created out of deep personal tragedy and an urgent need for change. In our competitive Bay Area high school, we have seen our close friends struggle with severe mental health crises and have lost 5 of our classmates to suicide during our time in high school. We are dedicated to breaking the culture of silent suffering, changing the belief that academic achievement defines personal worth, and ensuring no student feels completely alone in the pressure they carry.</p>
+    <p class="crisis">If you are struggling, you are not alone. In the US you can call or text <strong>988</strong> at any hour to reach the Suicide &amp; Crisis Lifeline.</p>
+  </section>
+
+  <section class="card">
+    <h2>The problem</h2>
+    <p>Students in California&rsquo;s Tri-Valley attend some of the most academically competitive high schools in the state. The Hechinger Report found in 2024 that 48% of students let stress and anxiety overshadow their college search, and wellness centers in our own district report the same pattern: more visits for burnout and stress headaches; more days missed. No initiatives focus on addressing the root cause: students tying their entire sense of self worth to academic achievement.</p>
+  </section>
+
+  <section class="card">
+    <h2>How the program works</h2>
+    <p>A free, anonymous web platform pairs with in-person workshops. Nothing is graded, and no response is tied to a student&rsquo;s name. The platform itself has three parts.</p>
+    <ul>
+      <li><strong>Non-resume accomplishments.</strong> An anonymous feed for the things students are proud of that no college application would ever ask about. Real entries: fixed my own bike chain, taught my little brother to tie his shoes.</li>
+      <li><strong>A letter to my future self.</strong> Written now, kept, and reread when they need it.</li>
+      <li><strong>Vision boards.</strong> Built in Google Slides or Canva, then posted anonymously to a moderated wall that every participant can browse.</li>
+    </ul>
+    <p style="margin-top:16px">Alongside the platform we run peer-led class presentations, craft and reflection workshops, and community speaker events. In 2025&ndash;2026 these reached roughly 720 students in person at 8 schools, part of outreach to 26 schools across Dublin, Pleasanton, and San Ramon Valley. Because the platform is open to any student, survey participation ran ahead of in-person attendance.</p>
+  </section>
+
+  <section class="card">
+    <h2>Before and after</h2>
+    <p>Students answered the same questions before and after the program on a five-point scale. Every measure of stress fell, and the measure of help-seeking rose.</p>
+    <div class="scroll">
+      <table>
+        <caption>Mean response on a five-point scale, before and after the program.</caption>
+        <thead>
+          <tr><th>Question</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Overwhelmed by school and college</td><td class="num">3.95</td><td class="num">3.32</td><td class="num down">&minus;15.9%</td></tr>
+          <tr><td>Academic pressure</td><td class="num">3.90</td><td class="num">3.47</td><td class="num down">&minus;11.0%</td></tr>
+          <tr><td>GPA defines personal worth</td><td class="num">3.60</td><td class="num">3.19</td><td class="num down">&minus;11.4%</td></tr>
+          <tr><td>Physical stress symptoms</td><td class="num">3.42</td><td class="num">2.92</td><td class="num down">&minus;14.6%</td></tr>
+          <tr><td>Isolation from competition</td><td class="num">3.19</td><td class="num">2.77</td><td class="num down">&minus;13.2%</td></tr>
+          <tr><td>No time for hobbies</td><td class="num">3.18</td><td class="num">2.89</td><td class="num down">&minus;9.1%</td></tr>
+          <tr><td>Comfortable asking for help</td><td class="num">2.11</td><td class="num">2.80</td><td class="num up">+32.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px">Questions were written against DSM-5 criteria for academic anxiety and administered under HIPAA guidelines. Completion was 79.0% before the program and 98.7% afterward.</p>
+  </section>
+
+  <section class="card stat">
+    <h2>Statistical significance</h2>
+    <p>On the primary question, whether a student feels overwhelmed by school and college, a matched-pairs t-test across the 703 students who completed both surveys put the mean at 3.95 before and 3.32 after. At 702 degrees of freedom that gives t = &minus;14.22 and a p-value below 0.00001 (well under the 0.01 threshold), so we reject the null hypothesis of no change. Cohen&rsquo;s d is 0.76, a medium-to-large effect. One caveat belongs with that number: only 703 of the 1,109 participants completed both surveys, so the test describes that subset only.</p>
+  </section>
+
+  <section class="card">
+    <h2>Goals and results</h2>
+    <p>Goal Attainment Scaling: 0 is the outcome we expected, +2 is well above it. Two of three were exceeded, none missed.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Goal</th><th>Result</th><th class="num">Score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>At least 85% of students can name three or more coping strategies</td><td>89% could, above target</td><td class="num"><span class="score">+2</span></td></tr>
+          <tr><td>Raise help-seeking confidence by at least half a point, with at least 75% willing to seek help</td><td>Confidence rose about 0.7 points; 81% said they would seek help</td><td class="num"><span class="score">+1</span></td></tr>
+          <tr><td>Cut academic anxiety on the primary question by at least 10%</td><td>It fell 15.9%, well past the target</td><td class="num"><span class="score">+2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>In the community</h2>
+    <div class="community">
+      <figure>
+        <img src="/factsheet/school-presentations.jpg" alt="Two students presenting a mental health campaign slide to a classroom" />
+        <figcaption><h3>School presentations</h3><span>Peer-led sessions in three districts.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/factsheet/livermore-library.jpg" alt="Students writing cards around a library table" />
+        <figcaption><h3>Livermore public library</h3><span>50+ attendees wrote 200 cards.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/factsheet/dublin-senior-center.jpg" alt="An audience seated for a talk at the Dublin Senior Center" />
+        <figcaption><h3>Dublin Senior Center</h3><span>Speakers and partner booths.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What students said</h2>
+    <blockquote class="quote">
+      <p>&ldquo;Writing to my future self made me step back and realize it&rsquo;s okay to not have everything figured out yet.&rdquo;</p>
+      <cite>Anonymous post-program response, grade 10</cite>
+    </blockquote>
+    <blockquote class="quote" style="margin-bottom:0">
+      <p>&ldquo;The accomplishment board made me realize I compare myself to others too much. Now I&rsquo;m focusing on my own progress.&rdquo;</p>
+      <cite>Anonymous post-program response, grade 11</cite>
+    </blockquote>
+  </section>
+
+  <section class="card">
+    <h2>The team</h2>
+    <p>Dear Future Me was founded by Suhani Gupta, Tanvi Bharadwaj, and Nikhilesh Suravarjjala. All three are certified in Be There, the peer mental health support training developed by jack.org with the Born This Way Foundation.</p>
+    <h3 style="margin-top:20px">Partners</h3>
+    <p>Partners include the Neuro Health Alliance, the Dublin Mayor&rsquo;s Council, NAMI Tri-Valley, the Dublin High Wellness Center, and the Livermore public library.</p>
+  </section>
+
+  <section class="card">
+    <h2>What we are looking for</h2>
+    <ul>
+      <li><strong>Schools and districts willing to run it.</strong> Nothing to license, nothing to buy. We hand over the surveys, slides, and facilitation guide, and will run the first session with you.</li>
+      <li><strong>Distribution partners for Dear Future Me India.</strong> A version built for students under NEET and JEE pressure, where they can write anonymously to society about the pressure they carry. The site is still in development.</li>
+      <li><strong>Funding.</strong> For the India build and for workshop supplies.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>To discuss any of this, reach us at <a href="/">dearfutureme.ilmha.org</a> or on Instagram at <a href="https://instagram.com/dearfuture_.me">@dearfuture_.me</a>.</p>
+    <p style="margin-top:14px">Read the anonymous letters students have written at <a href="/stories">Community Stories</a>, or start your own at <a href="/india">Write to Society</a>.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Comfortaa', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #F9F5ED;
+    color: #3a5c42;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* One focus ring everywhere. Components can still add their own ring. */
+  :focus-visible {
+    outline: 2px solid #46744F;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+  Design-system classes (see docs/design-cleanup.md).
+  Spacing:  container = .dfm-container   section rhythm = .dfm-section (py 64/80)
+  Type:     .dfm-eyebrow (handwritten kicker) > .dfm-h1 > .dfm-h2 > .dfm-h3 > .dfm-lead > .dfm-body
+  Surfaces: .dfm-card (paper, hairline border), accent tints via bg and border utilities
+*/
+@layer components {
+  .dfm-container {
+    @apply w-full max-w-page mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .dfm-section {
+    @apply py-16 sm:py-20;
+  }
+  .dfm-eyebrow {
+    @apply font-handwriting text-2xl sm:text-[1.65rem] leading-none text-green-deep;
+  }
+  .dfm-h1 {
+    @apply font-comfortaa font-bold text-green-deep text-4xl sm:text-5xl leading-[1.1] tracking-tight;
+  }
+  .dfm-h2 {
+    @apply font-comfortaa font-bold text-green-deep text-3xl sm:text-4xl leading-tight tracking-tight;
+  }
+  .dfm-h3 {
+    @apply font-comfortaa font-bold text-green-deep text-lg leading-snug;
+  }
+  .dfm-lead {
+    @apply font-comfortaa text-ink-muted text-base sm:text-lg leading-relaxed;
+  }
+  .dfm-body {
+    @apply font-comfortaa text-ink-muted text-[15px] leading-relaxed;
+  }
+  .dfm-card {
+    @apply bg-paper border border-line/60 rounded-2xl shadow-sm;
+  }
+  .dfm-link {
+    @apply inline-flex items-center gap-1 min-h-11 font-comfortaa font-semibold text-sm text-green-deep underline-offset-4 hover:underline;
+  }
+}
+
+@layer utilities {
+  .font-handwriting {
+    font-family: 'Caveat', cursive;
+  }
+
+  .writing-vertical-lr {
+    writing-mode: vertical-lr;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .font-italic-serif {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(93, 142, 103, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(93, 142, 103, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .bg-lined {
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(93, 142, 103, 0.1) 27px,
+      rgba(93, 142, 103, 0.1) 28px
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(93, 142, 103, 0.16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-float-slow,
+    .animate-float-delayed,
+    .animate-sparkle,
+    .animate-fade-up {
+      animation: none !important;
+    }
+    .animate-fade-up {
+      opacity: 1 !important;
+    }
+    .card-hover:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F9F5ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #9FD89C;
+  border-radius: 8px;
+}
