@@ -236,24 +236,27 @@ export function LandingPage() {
                     <span className="font-handwriting text-ink-muted text-sm">after reflection</span>
                   </div>
                 </div>
-                <dl className="px-4 py-3 flex flex-col gap-3 border-t border-dashed border-line/60">
-                  {fieldStats.map((item) => (
-                    <div key={item.stat}>
-                      <dt className="font-comfortaa font-bold text-ink text-sm leading-snug">{item.stat}</dt>
-                      <dd className="font-comfortaa text-[11px] text-ink-muted leading-snug mt-0.5">Source: {item.source}</dd>
-                    </div>
-                  ))}
-                </dl>
               </div>
             </div>
 
-            <div className="hidden sm:block">
-              <Eyebrow className="text-xl sm:text-2xl">anonymous student notes</Eyebrow>
-              <div className="flex flex-wrap gap-4 pt-1">
-                <StickyNote text="I thought everyone else had it figured out. They didn't." rotate="1.2deg" color="bg-[#9FD89C]/50" className="w-[200px]" />
-                <StickyNote text="Sleeping before midnight felt rebellious." rotate="-1.5deg" color="bg-[#FEE188]/70" className="w-[200px]" />
-                <StickyNote text="Rest isn't a reward I have to earn." rotate="1.8deg" color="bg-[#FFD1BD]/70" className="w-[200px] hidden md:block" />
+            <div className="flex flex-col gap-8">
+              <div className="hidden sm:block">
+                <Eyebrow className="text-xl sm:text-2xl">anonymous student notes</Eyebrow>
+                <div className="flex flex-wrap gap-4 pt-1">
+                  <StickyNote text="I thought everyone else had it figured out. They didn't." rotate="1.2deg" color="bg-[#9FD89C]/50" className="w-[200px]" />
+                  <StickyNote text="Sleeping before midnight felt rebellious." rotate="-1.5deg" color="bg-[#FEE188]/70" className="w-[200px]" />
+                  <StickyNote text="Rest isn't a reward I have to earn." rotate="1.8deg" color="bg-[#FFD1BD]/70" className="w-[200px] hidden md:block" />
+                </div>
               </div>
+
+              <dl className="grid sm:grid-cols-3 gap-3">
+                {fieldStats.map((item) => (
+                  <div key={item.stat} className="flex flex-col bg-[#F9F5ED] border border-line/60 rounded-xl shadow-card px-4 py-3">
+                    <dt className="font-comfortaa font-bold text-ink text-sm leading-snug">{item.stat}</dt>
+                    <dd className="font-comfortaa text-[11px] text-ink-muted leading-snug mt-auto pt-2">Source: {item.source}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>
