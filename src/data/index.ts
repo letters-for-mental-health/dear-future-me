@@ -180,11 +180,12 @@ export const stories = [
 // ─── About Timeline ────────────────────────────────────────────────────────────
 export const timelineItems = [
   { year: '2025', label: 'Recognized Internationally', description: 'Scored above the 70% threshold at the HOSA International Leadership Conference, earning a certificate and a stage recognition pin.' },
-  { year: '2025-26', label: 'Outreach', description: 'Peer-led class presentations, craft and reflection workshops, and community speaker events reached roughly 720 students in person at 8 schools.' },
-  { year: '2025-26', label: 'Research', description: 'Surveyed 1,109 students before and after taking part, as part of outreach to 26 schools across Dublin, Pleasanton, and San Ramon Valley.' },
-  { year: '2025-26', label: 'Measurable Impact', description: 'Academic anxiety on the primary question fell 15.9%, from 3.95 to 3.32 across the 703 students who completed both surveys (p < 0.00001).' },
-  { year: '2026', label: 'Second in California', description: 'Placed second in the Emotional Well-Being Challenge at the HOSA State Leadership Conference.' },
+  { year: '2025-26', label: 'Outreach', description: 'Led workshops at 26 Bay Area schools, reaching roughly 720 students in person. Sessions included peer-led class presentations, craft and reflection activities, and community speaker events.' },
+  { year: '2025-26', label: 'Research', description: 'Surveyed 1,109 students before and after taking part, at the same 26 schools across Dublin, Pleasanton, and San Ramon Valley.' },
+  { year: '2025-26', label: 'Measurable Impact', description: 'Academic anxiety on the primary question fell 15.9% (about 16%), from 3.95 to 3.32 across the 703 students who completed both surveys (p < 0.00001).' },
+  { year: '2026', label: 'Second in California', description: 'Placed second in the Emotional Well-Being Challenge at the HOSA State Leadership Conference (5,000+ attendees).' },
   { year: '2026', label: 'Expansion', description: 'Building Dear Future Me India for students under NEET and JEE pressure, and growing the student community.' },
+  { year: '2027', label: 'Invited to HOSA India', description: 'Invited to present at HOSA India\'s National Leadership Conference (January 14–15, 2027).' },
 ];
 
 // ─── Game Choices ─────────────────────────────────────────────────────────────

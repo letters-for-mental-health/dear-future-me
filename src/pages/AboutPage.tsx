@@ -1,4 +1,4 @@
-import { PartnerLogoSlot } from '../components/ui/PartnerLogoSlot';
+import { LMHA_NAME, LMHA_URL } from '../components/ui/PartnerLogoSlot';
 import { IconPlaceholder } from '../components/ui/IconPlaceholder';
 import { DfmIconSlot } from '../components/ui/DfmIconSlot';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -6,11 +6,23 @@ import { motion } from 'framer-motion';
 import { timelineItems } from '../data';
 import { CrisisNote } from '../site/CrisisNote';
 import { site } from '../site';
+// Student faces are blurred in these files before they are committed.
+import workshopRoom from '../assets/workshops/workshop-room.jpg';
+import libraryLetters from '../assets/workshops/library-letters.jpg';
+import origami from '../assets/workshops/origami.jpg';
+import writingTable from '../assets/workshops/writing-table.jpg';
 
 const teamImageModules = import.meta.glob('../assets/team/*.{png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP,avif,AVIF}', {
   eager: true,
   import: 'default',
 }) as Record<string, string>;
+
+const workshopPhotos = [
+  { src: workshopRoom, alt: 'A full classroom of students at a Dear Future Me workshop' },
+  { src: libraryLetters, alt: 'Students writing letters with markers at a library workshop' },
+  { src: origami, alt: 'Students folding origami during a reflection activity' },
+  { src: writingTable, alt: 'Students writing on colored paper around a table' },
+];
 
 const beliefs = [
   { icon: 'heart', text: 'Students deserve spaces where they can reflect without being ranked, scored, or compared.' },
@@ -233,6 +245,20 @@ export function AboutPage() {
           </div>
         </section>
 
+        {/* Workshop photos */}
+        <section aria-labelledby="workshops-heading">
+          <p className="dfm-eyebrow mb-2">in person</p>
+          <h2 id="workshops-heading" className="dfm-h2 mb-8">From our workshops</h2>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {workshopPhotos.map((photo) => (
+              <li key={photo.alt} className="overflow-hidden rounded-2xl border border-line/60 bg-[#F9F5ED]">
+                <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              </li>
+            ))}
+          </ul>
+          <p className="font-comfortaa text-ink-muted text-xs mt-3">Faces are blurred to protect student privacy.</p>
+        </section>
+
         {/* Beliefs + platform, side by side */}
         <section className="grid lg:grid-cols-2 gap-12 lg:gap-14">
           <div>
@@ -313,13 +339,11 @@ export function AboutPage() {
         {/* Partners */}
         <section aria-labelledby="partners-heading" className="dfm-card border-[#9FD89C]/50 p-8 text-center">
           <h2 id="partners-heading" className="dfm-h3 text-xl mb-2">In collaboration with</h2>
-          <p className="dfm-body text-sm mb-8 max-w-xl mx-auto">
-            The Neuro Health Alliance, the Dublin Mayor&rsquo;s Council, NAMI Tri-Valley, the Dublin High
-            Wellness Center, and the Livermore public library.
+          <p className="dfm-body text-sm max-w-xl mx-auto">
+            The <a href={LMHA_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep underline underline-offset-4">{LMHA_NAME}</a>,
+            the Dublin Mayor&rsquo;s Council, NAMI Tri-Valley, the Dublin High Wellness Center, and the
+            Livermore public library.
           </p>
-          <div className="flex justify-center">
-            <PartnerLogoSlot name="NeuroHealth Alliance" />
-          </div>
         </section>
 
       </div>
