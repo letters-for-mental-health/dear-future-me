@@ -1,25 +1,22 @@
-import nhaLogo from '../../assets/partners/NHA_logo.png';
-
 interface PartnerLogoSlotProps {
   name: string;
   className?: string;
 }
 
-const NHA_NAMES = ['NeuroHealth Alliance', 'NeuroHealthAlliance'];
+export const LMHA_NAME = 'International Letters for Mental Health Alliance (LMHA)';
+export const LMHA_URL = 'https://ilmha.org';
 
 export function PartnerLogoSlot({ name, className = '' }: PartnerLogoSlotProps) {
-  if (NHA_NAMES.includes(name)) {
+  if (name === LMHA_NAME) {
     return (
-      <div className={`flex flex-col items-center gap-2 text-center ${className}`}>
-        <img
-          src={nhaLogo}
-          alt="NeuroHealth Alliance"
-          className="w-24 h-14 object-contain mx-auto"
-        />
-        <span className="text-xs font-comfortaa text-ink-muted leading-tight">
-          NeuroHealth Alliance
-        </span>
-      </div>
+      <a
+        href={LMHA_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`block text-xs font-comfortaa font-semibold text-green-deep leading-snug underline underline-offset-4 hover:text-ink max-w-[220px] ${className}`}
+      >
+        {LMHA_NAME}
+      </a>
     );
   }
 

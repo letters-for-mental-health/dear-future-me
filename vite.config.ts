@@ -16,6 +16,11 @@ function siteEdition(site: SiteConfig): Plugin {
     DESCRIPTION: site.meta.description,
     URL: site.url,
     LOCALE: site.locale,
+    // Shown only without JavaScript. Keep the numbers in step with the landing page Field Notes.
+    NOSCRIPT:
+      site.home.layout === 'full'
+        ? `${site.name}: 26 schools reached, 720 workshop attendees (2025-2026). Turn on JavaScript to use the site.`
+        : `${site.name}: turn on JavaScript to use the site.`,
   };
   const pages = [...site.nav.map((l) => l.path), '/feedback'];
   return {

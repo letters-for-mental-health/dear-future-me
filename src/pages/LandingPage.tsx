@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Star, ArrowRight, ArrowUpRight, Pencil, Heart, BookOpen, Gamepad2, Users, Leaf } from 'lucide-react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { Button } from '../components/ui/Button';
 import { DfmIconSlot } from '../components/ui/DfmIconSlot';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -13,12 +13,21 @@ import supabase from '../supabase/client';
 
 // ─── Mini components used only on the landing page ───────────────────────────
 
+// Renders the final number first, so screenshots, crawlers and reduced-motion users
+// never see a partial count. Counts up from 0 only when motion is allowed and the
+// browser is not automated (navigator.webdriver is set by headless screenshot tools).
 function CountUp({ target }: { target: number }) {
-  const count = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
+  const count = useMotionValue(target);
   const spring = useSpring(count, { stiffness: 40, damping: 15 });
   const display = useTransform(spring, (v) => Math.round(v).toLocaleString());
-  useEffect(() => { count.set(target); }, [target, count]);
-  return <motion.span>{display}</motion.span>;
+  useEffect(() => {
+    if (reduceMotion || navigator.webdriver) return;
+    spring.jump(0);
+    count.jump(0);
+    count.set(target);
+  }, [target, count, spring, reduceMotion]);
+  return <motion.span aria-label={target.toLocaleString()}>{display}</motion.span>;
 }
 
 function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -66,6 +75,13 @@ const steps = [
   { icon: Gamepad2, dot: 'bg-[#9FD89C]', title: 'Reflect, write, or play', body: 'Explore your inner world through guided prompts or the semester simulator.', cta: 'Try Before It Breaks', to: '#before-it-breaks-section' },
   { icon: Users, dot: 'bg-[#B7E3FF]', title: "See you're not alone", body: "Read anonymous stories from students who felt exactly what you're feeling now.", cta: 'Read stories', to: '/stories' },
   { icon: Leaf, dot: 'bg-[#46744F]', title: 'Leave with perspective', body: 'One small insight to carry with you. The kind that actually sticks.', cta: 'Check out', to: '/check-out' },
+];
+
+// Each stat carries its source. Survey figures match public/factsheet.html.
+const fieldStats = [
+  { stat: '1,000+ monthly users, 500 outside California', source: 'site analytics' },
+  { stat: '89% of surveyed students could identify 3+ coping strategies', source: 'post-workshop survey' },
+  { stat: '33% increase in comfort seeking help (2.11 to 2.80, +32.7%)', source: 'matched before and after surveys' },
 ];
 
 const noteColors = ['bg-[#FEE188]/70', 'bg-[#B7E3FF]/45', 'bg-[#FFD1BD]/65', 'bg-[#9FD89C]/40'];
@@ -220,6 +236,14 @@ export function LandingPage() {
                     <span className="font-handwriting text-ink-muted text-sm">after reflection</span>
                   </div>
                 </div>
+                <dl className="px-4 py-3 flex flex-col gap-3 border-t border-dashed border-line/60">
+                  {fieldStats.map((item) => (
+                    <div key={item.stat}>
+                      <dt className="font-comfortaa font-bold text-ink text-sm leading-snug">{item.stat}</dt>
+                      <dd className="font-comfortaa text-[11px] text-ink-muted leading-snug mt-0.5">Source: {item.source}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
 

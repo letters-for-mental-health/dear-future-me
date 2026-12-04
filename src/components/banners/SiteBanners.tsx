@@ -65,8 +65,8 @@ export function SiteBanners() {
             tone="bg-[#B7E3FF]/25 border-[#B7E3FF]"
             iconBg="bg-[#B7E3FF]/70"
             icon={<Mic size={16} />}
-            title="Our voice app is coming soon"
-            body="Downloadable versions and a web app are on the way."
+            title="Voice-enabled iOS app prototype built at Hack with VoiceOS (August 2026)"
+            body="App Store release coming soon."
             onDismiss={() => dismiss('voice')}
           />
         )}

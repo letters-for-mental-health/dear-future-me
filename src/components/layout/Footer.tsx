@@ -1,6 +1,6 @@
 import { Heart } from 'lucide-react';
 import { LogoSlot } from '../ui/LogoSlot';
-import { PartnerLogoSlot } from '../ui/PartnerLogoSlot';
+import { PartnerLogoSlot, LMHA_NAME } from '../ui/PartnerLogoSlot';
 import { footerLinks } from '../../data';
 import { Link } from 'react-router-dom';
 import { site } from '../../site';
@@ -38,7 +38,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-comfortaa font-bold text-green-deep mb-4 text-xs uppercase tracking-widest">In collaboration with</h2>
-            <PartnerLogoSlot name="NeuroHealth Alliance" className="w-fit" />
+            <PartnerLogoSlot name={LMHA_NAME} className="w-fit" />
           </div>
         </div>
 

@@ -28,7 +28,7 @@ Old hex classes (`text-[#5D8E67]`, `bg-[#F9F5ED]` ...) still work; tokens are ad
 - [x] No consistent focus state (some `focus:ring`, most none). Global `:focus-visible` outline + skip link.
 - [x] Navbar: double hover cue (pill bg + animated underline), 13px labels, "Home" duplicated the logo, mobile menu didn't close on navigate / Escape, no `aria-expanded`. Rebuilt with one pill style, 14px, 36px targets, 48px mobile rows.
 - [x] Navbar wrapped at 1024px. Before It Breaks external link now shows from xl; still in mobile menu, Explore and Landing.
-- [x] Footer said "In collaboration with NeuroHealth Alliance" twice. Bottom bar is now just the copyright.
+- [x] Footer said "In collaboration with" the partner twice. Bottom bar is now just the copyright.
 - [x] Buttons: mixed radii (xl/2xl vs pill nav), hover scale jiggle, `focus` ring on mouse click. Now pill, color-only hover, `focus-visible`.
 - [x] `card-hover` lifted 4px with a heavy shadow. Now 2px, softer.
 - [x] Containers ranged from max-w-4xl to 7xl with px-4/5/6/10. One `max-w-page` container.
