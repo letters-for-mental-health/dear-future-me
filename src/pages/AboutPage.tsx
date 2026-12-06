@@ -69,9 +69,9 @@ const coFounders: TeamMember[] = [
 const teamMembers: TeamMember[] = [
   {
     name: 'Arnav Kakani',
-    role: 'Chief Technical Lead',
+    role: 'Chief Technology Officer',
     key: 'Arnav',
-    bio: "Hi, I'm Arnav Kakani, Chief Technical Lead at Dear Future Me. I built the Swift app and backend behind DFM Voice, so a student can tap a widget on their lock screen and just say what's on their mind, instead of staring at a blank form. Outside of DFM, I do AI research (I'm lead author on a paper at the MATH-AI workshop at NeurIPS 2026) and co-founded DebateSim and the AeroHacks hackathon. I'm part of this team because I've seen what academic pressure does to people in my own community, including people I knew. When you're overwhelmed, talking is easier than typing, and I want what we build to meet students in that moment.",
+    bio: "Hi, I'm Arnav Kakani, Chief Technology Officer at Dear Future Me. I built the Swift app and backend behind DFM Voice, so a student can tap a widget on their lock screen and just say what's on their mind, instead of staring at a blank form. Outside of DFM, I do AI research (I'm lead author on a paper at the MATH-AI workshop at NeurIPS 2026) and co-founded DebateSim and the AeroHacks hackathon. I'm part of this team because I've seen what academic pressure does to people in my own community, including people I knew. When you're overwhelmed, talking is easier than typing, and I want what we build to meet students in that moment.",
   },
   {
     name: 'Sophia Wang',
