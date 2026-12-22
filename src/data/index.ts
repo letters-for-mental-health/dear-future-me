@@ -12,6 +12,7 @@ export const navLinks = site.nav;
 export const footerLinks = [
   ...navLinks,
   ...(site.features.feedback ? [{ label: 'Feedback', path: '/feedback' }] : []),
+  { label: 'Support', path: '/support' },
   { label: 'Privacy', path: '/privacy' },
 ];
 
