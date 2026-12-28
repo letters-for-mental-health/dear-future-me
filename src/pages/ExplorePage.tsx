@@ -6,7 +6,6 @@ import { DfmIconSlot } from '../components/ui/DfmIconSlot';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../context/auth-context';
-import supabase from '../supabase/client';
 import { site } from '../site';
 import { SocietyLettersSection } from '../components/explore/SocietyLettersSection';
 import { track } from '../lib/analytics';
@@ -293,7 +292,6 @@ export function ExplorePage() {
   const { hash } = useLocation();
   // Arriving via /explore#society: keep the accordion closed so the letters sit near the top.
   const [open, setOpen] = useState<string | null>(() => (hash === '#society' ? null : 'letter'));
-  const [communityCount, setCommunityCount] = useState(650);
 
   // React Router doesn't scroll to hash targets on its own.
   useEffect(() => {
@@ -302,13 +300,6 @@ export function ExplorePage() {
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
   }, [hash]);
-
-  useEffect(() => {
-    supabase.rpc('count_community_letters').then(({ data, error }) => {
-      if (error) console.error('count_community_letters RPC error:', error);
-      else if (typeof data === 'number') setCommunityCount(data);
-    });
-  }, []);
 
   const activities = [
     {
@@ -338,7 +329,7 @@ export function ExplorePage() {
       iconBg: 'bg-[#FEE188]/50',
       tag: 'Reflection',
       title: 'Letter to Your Future Self',
-      subtitle: `${communityCount.toLocaleString()} letters saved by our community.`,
+      subtitle: 'Write to the person you are becoming.',
       body: <LetterSection />,
     },
   ];
