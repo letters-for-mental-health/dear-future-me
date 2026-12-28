@@ -340,9 +340,7 @@ export function AboutPage() {
         <section aria-labelledby="partners-heading" className="dfm-card border-[#9FD89C]/50 p-8 text-center">
           <h2 id="partners-heading" className="dfm-h3 text-xl mb-2">In collaboration with</h2>
           <p className="dfm-body text-sm max-w-xl mx-auto">
-            The <a href={LMHA_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep underline underline-offset-4">{LMHA_NAME}</a>,
-            the Dublin Mayor&rsquo;s Council, NAMI Tri-Valley, the Dublin High Wellness Center, and the
-            Livermore public library.
+            The <a href={LMHA_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep underline underline-offset-4">{LMHA_NAME}</a>.
           </p>
         </section>
 
