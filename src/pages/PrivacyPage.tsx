@@ -1,11 +1,11 @@
 import { PageWrapper } from '../components/layout/PageWrapper';
-import { editions } from '../site';
+import { CONTACT_EMAIL, editions } from '../site';
 
 const MIN_AGE = 13;
 
-// No shared inbox exists yet, so the contact route is the US feedback form (also the App Store support URL).
 // Absolute link: the India edition has no /feedback route of its own.
 const contact = <a href={`${editions.us.url}/feedback`} className="text-[#5D8E67] font-semibold underline underline-offset-2">our feedback form</a>;
+const email = <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#5D8E67] font-semibold underline underline-offset-2">{CONTACT_EMAIL}</a>;
 
 // Public URL the App Store links to. Keep in step with STORE/APP_STORE_LISTING.md on voice-v1.
 const sections: { title: string; body: React.ReactNode }[] = [
@@ -39,7 +39,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Deleting your data.',
-    body: <>Deleting an entry removes it from all your devices and marks it deleted on our server. The marked entry is kept so your other devices can catch up, and it is erased when you delete your account. To delete your account, open Settings in the app or your notebook page on the US website and choose Delete account. This erases your sign-in, profile, notebook, letters, stories and any feedback sent with your account email. Activity saved without signing in, such as vision boards, accomplishments and survey completions, is not linked to an account, so it cannot be traced to you and is not removed. The LMHA newsletter is a separate list; use the unsubscribe link in any newsletter email to leave it. If you cannot sign in, write to us through {contact} and include the email you signed up with.</>,
+    body: <>Deleting an entry removes it from all your devices and marks it deleted on our server. The marked entry is kept so your other devices can catch up, and it is erased when you delete your account. To delete your account, open Settings in the app or your notebook page on the US website and choose Delete account. This erases your sign-in, profile, notebook, letters, stories and any feedback sent with your account email. Activity saved without signing in, such as vision boards, accomplishments and survey completions, is not linked to an account, so it cannot be traced to you and is not removed. The LMHA newsletter is a separate list; use the unsubscribe link in any newsletter email to leave it. If you cannot sign in, email {email} from the address you signed up with.</>,
   },
   {
     title: 'Crisis support.',
@@ -47,7 +47,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Contact.',
-    body: <>Reach us through {contact}.</>,
+    body: <>Email us at {email}, or use {contact}.</>,
   },
 ];
 
@@ -56,7 +56,7 @@ export function PrivacyPage() {
     <PageWrapper>
       <article className="dfm-container max-w-3xl pt-16 sm:pt-20 pb-20">
         <h1 className="dfm-h1 mb-3">Dear Future Me Privacy Policy</h1>
-        <p className="dfm-body mb-8">Effective November 26, 2026</p>
+        <p className="dfm-body mb-8">Effective December 21, 2026</p>
         <p className="dfm-body mb-8">
           Dear Future Me ("we") makes a reflective notebook app and website. This policy explains what we collect and why.
         </p>

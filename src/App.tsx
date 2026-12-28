@@ -22,6 +22,7 @@ import { WriteToSocietyPage } from './pages/WriteToSocietyPage';
 import { SocietyModerationPage } from './pages/SocietyModerationPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { SupportPage } from './pages/SupportPage';
 import { SITE_ID, editions, site } from './site';
 
 // Full-page jump to another origin (React Router only navigates within this one).
@@ -52,6 +53,7 @@ function App() {
             <Route path="/sign-up" element={<SignUpPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/support" element={<SupportPage />} />
             <Route path="/notebook" element={gate(f.notebook, <MyNotebookPage />)} />
             <Route path="/letters" element={gate(f.lettersPage, <LettersPage />)} />
             <Route path="/society" element={gate(f.societyPage, <SocietyPage />)} />

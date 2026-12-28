@@ -21,3 +21,6 @@ export const site: SiteConfig = editions[SITE_ID];
 // and where "Continue as Guest" goes. Derived from features so they never point at a route that is off.
 export const AFTER_SIGN_IN = site.features.notebook ? '/notebook' : '/letters';
 export const GUEST_START = site.features.explore ? '/explore' : '/society';
+
+// Public contact address, shown on /support and /privacy. Same address as SECURITY.md and LICENSE.
+export const CONTACT_EMAIL = 'hello@ilmha.org';
